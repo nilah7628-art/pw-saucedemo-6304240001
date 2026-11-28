@@ -1,4 +1,3 @@
-
 export class InventoryPage {
   constructor(page) {
     this.page = page;
@@ -15,6 +14,12 @@ export class InventoryPage {
     const slug = productName.replace(/\s+/g, '-').toLowerCase();
 
     await this.page.getByTestId(`add-to-cart-${slug}`).click();
+  }
+
+  async removeFromCart(productName) {
+    const slug = productName.replace(/\s+/g, '-').toLowerCase();
+
+    await this.page.getByTestId(`remove-${slug}`).click();
   }
 
   async sortBy(value) {
